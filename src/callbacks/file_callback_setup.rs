@@ -2,7 +2,7 @@ use std::rc::Rc;
 use log::{error, warn};
 use crate::callbacks::file_ops_callbacks;
 
-use crate::compiled_ui::{DisplayableFsEntryData};
+use crate::compiled_ui::DisplayableFsEntryData;
 use crate::utils::slint_helpers::app_context::AppContext;
 
 pub fn setup_callbacks(weak_ctx: std::rc::Weak<AppContext>) {

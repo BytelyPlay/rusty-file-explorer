@@ -1,0 +1,10 @@
+export component CustomLineEdit {
+    callback enter_pressed(string);
+    
+    // This is an in-out property, because it contains the text the user wrote and the text you want to show.
+    in-out property <string> text;
+
+    TextInput {
+        text: parent.text; 
+    }
+}

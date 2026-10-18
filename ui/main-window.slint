@@ -34,42 +34,36 @@ export component MainWindow inherits Window {
 
             border-radius: Theme.round_corner_border_radius;
 
-            z: 2;
-
-            edit_dir := LineEdit {
+            LineEdit {
                 height: parent.height - 4px;
                 width: parent.width - 4px;
 
-                input-method-hints: {
-                    capitalization: CapitalizationMode.none,
-                    auto-correct: false,
-                    auto-complete: false
-                };
+                input-method-hints: { capitalization: CapitalizationMode.none, auto-correct: false, auto-complete: false };
 
                 x: 4px;
-                z: 1;
 
                 font-size: 12px;
 
                 text: State.currently_open_directory;
 
                 accepted(text) => {
-                    edit_dir.clear-focus();
+                    self.clear-focus();
                     Callbacks.directory_updated(text);
+
+                    self.text = State.currently_open_directory;
                 }
+            }
         }
-    }
 
-    FilesBox {
-        height: 80%;
-        width: 80%;
+        FilesBox {
+            height: 80%;
+            width: 80%;
 
-        // x: parent.width - self.width;
+            // x: parent.width - self.width;
             // y: parent.height - self.height;
 
             files: State.files;
-        fs_entry_clicked(data) => Callbacks.fs_entry_clicked(data);
+            fs_entry_clicked(data) => Callbacks.fs_entry_clicked(data);
+        }
     }
-}
-
 }

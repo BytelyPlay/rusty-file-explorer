@@ -10,7 +10,7 @@ export component CustomButton {
 
     // This isn't very clear, should it do stuff when it is hovered? If true, it will do stuff, if not, it won't.
     // It was made so that for the people who want to have custom behavior.
-    in property <bool> should_react_on_hover: true;
+    in property <bool> background_should_react_on_hover: false;
 
     in property <brush> border <=> rect.border-color;
     in property <length> border_width <=> rect.border-width;
@@ -28,7 +28,7 @@ export component CustomButton {
 
         border-radius: border_radius;
 
-        background: is_hovered && should_react_on_hover ?
+        background: is_hovered && background_should_react_on_hover ?
             parent.background.darker(0.1) :
             parent.background;
 
