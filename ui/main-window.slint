@@ -44,13 +44,11 @@ export component MainWindow inherits Window {
 
                 font-size: 12px;
 
-                text: State.currently_open_directory;
+                text: // TODO
 
                 accepted(text) => {
                     self.clear-focus();
                     Callbacks.directory_updated(text);
-
-                    self.text = State.currently_open_directory;
                 }
             }
         }
