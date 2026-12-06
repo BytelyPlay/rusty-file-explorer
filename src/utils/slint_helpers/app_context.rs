@@ -1,6 +1,6 @@
 use crate::compiled_ui::{Callbacks, DisplayableFsEntryData, ErrorDialog, MainWindow, State};
 use crate::utils::slint_helpers::app_context_raw_data::AppContextRawData;
-use crate::utils::slint_helpers::app_context_wrapper::AppContextWrapper;
+use crate::utils::slint_helpers::weak_app_context_wrapper::WeakAppContext;
 use crate::utils::slint_helpers::model_rc_accessors::ModelRcAccessor;
 use slint::ComponentHandle;
 use std::path::{Path, PathBuf};
@@ -130,8 +130,8 @@ impl AppContext {
     }
 }
 impl AppContext {
-    pub fn as_wrapper(&self) -> AppContextWrapper {
-        AppContextWrapper::new(
+    pub fn as_weak(&self) -> WeakAppContext {
+        WeakAppContext::new(
             self.main_window.as_weak(),
             Arc::downgrade(&self.raw_data)
         )

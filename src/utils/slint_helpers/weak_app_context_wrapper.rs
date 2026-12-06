@@ -1,16 +1,29 @@
 use crate::compiled_ui::MainWindow;
-use crate::utils::slint_helpers::app_context::AppContext;
 use crate::utils::slint_helpers::app_context::WeakAppContextRawData;
+use crate::utils::slint_helpers::app_context::AppContext;
 use slint::{EventLoopError, Weak};
 
 /// This is basically just AppContext, but with the Send trait.
 /// Just made for the upgrade_on_slint_event_loop function.
-pub struct AppContextWrapper {
+pub struct WeakAppContext {
     weak_main_window: Weak<MainWindow>,
     raw_data: WeakAppContextRawData
 }
 
-impl AppContextWrapper {
+impl WeakAppContext {
+    // This tries to upgrade the WeakAppContext
+    pub fn upgrade(&self) -> Option<AppContext> {
+        let opt_raw_data = self.raw_data.upgrade();
+
+        if opt_raw_data.is_none() {
+            return None
+        };
+
+        self.weak_main_window.upgrade()
+            .map(|main_window| {
+                AppContext::new_with_raw_data(main_window, opt_raw_data.unwrap())
+            })
+    }
     pub fn upgrade_on_slint_event_loop(
         self,
         f: impl FnOnce(AppContext) + Send + 'static
@@ -35,14 +48,14 @@ impl AppContextWrapper {
         weak_main_window: Weak<MainWindow>,
         raw_data: WeakAppContextRawData
     ) -> Self {
-        AppContextWrapper {
+        WeakAppContext {
             weak_main_window,
             raw_data,
         }
     }
 }
 
-impl Clone for AppContextWrapper {
+impl Clone for WeakAppContext {
     fn clone(&self) -> Self {
         Self::new(
             self.weak_main_window.clone(),

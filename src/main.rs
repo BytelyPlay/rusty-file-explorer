@@ -23,15 +23,13 @@ async fn main() {
 
     let main_window = MainWindow::new()
         .expect("Something went wrong creating the main window.");
-
-    let app_context = Rc::new(
-        AppContext::new(
-            main_window.clone_strong()
-        )
+    
+    let app_context = AppContext::new(
+        main_window.clone_strong()
     );
 
-    setup_callbacks(Rc::downgrade(&app_context));
-    fill_initial_files(app_context.clone());
+    setup_callbacks(app_context.as_weak());
+    fill_initial_files(app_context);
 
     main_window
         .run()

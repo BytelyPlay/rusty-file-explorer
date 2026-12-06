@@ -5,8 +5,8 @@ use std::path::PathBuf;
 use std::rc::Rc;
 
 pub fn fs_entry_clicked(
-    entry: &DisplayableFsEntryData,
-    ctx: Rc<AppContext>
+    entry: DisplayableFsEntryData,
+    ctx: AppContext
 ) {
     let open_dir = ctx.get_open_directory();
     let joined_open_dir = open_dir.join(entry.name.clone());
@@ -15,7 +15,7 @@ pub fn fs_entry_clicked(
 }
 pub fn directory_updated(
     new_dir: PathBuf,
-    ctx: Rc<AppContext>
+    ctx: AppContext
 ) {
     ctx.set_open_directory(new_dir.as_path());
 }

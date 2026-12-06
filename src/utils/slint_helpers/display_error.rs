@@ -1,10 +1,10 @@
 use crate::utils::slint_helpers::app_context::AppContext;
-use crate::utils::slint_helpers::app_context_wrapper::AppContextWrapper;
+use crate::utils::slint_helpers::weak_app_context_wrapper::WeakAppContext;
 use std::fmt::Display;
 
 pub fn display_error_in_result_async<T, E: Display + Send + 'static>(
     result: Result<T, E>,
-    wrapped_ctx: AppContextWrapper,
+    wrapped_ctx: WeakAppContext,
 ) -> Option<T> {
     if let Ok(val) = result {
         return Some(val);

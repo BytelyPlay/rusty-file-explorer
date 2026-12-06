@@ -5,7 +5,6 @@ use crate::utils::slint_helpers::display_error::display_error_in_result_async;
 use futures_util::FutureExt;
 use slint::Image;
 use std::path::PathBuf;
-use std::rc::Rc;
 use tokio::fs;
 use tokio::fs::DirEntry;
 use tokio::io;
@@ -54,8 +53,8 @@ pub async fn get_entries(folder: PathBuf) -> io::Result<Vec<FsEntryData>> {
 }
 /// This opens a folder and handles any error that may appear.
 /// At the moment, it just panics, but later on it will show a popup window that shows the error.
-pub fn open_folder(folder: PathBuf, ctx: Rc<AppContext>) {
-    let wrapper = ctx.as_wrapper();
+pub fn open_folder(folder: PathBuf, ctx: AppContext) {
+    let wrapper = ctx.as_weak();
 
     let folder_clone = folder.clone();
 
