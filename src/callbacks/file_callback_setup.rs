@@ -19,13 +19,13 @@ macro_rules! bind_slint_callback {
             let weak_ctx = ctx.as_weak();
 
             move |$($arg_identifier : $arg_type),*| {
-                weak_ctx.clone().upgrade(move |upgraded_ctx| {
-                    callback_handler($($arg_identifier),*, upgraded_ctx)
-                    // TODO: Find a way to handle the error.
-                }).expect(
-                    "Upgrading the WeakAppContext failed. \
-                    Cannot really do much anymore to handle this. It returned an None."
-                )
+                callback_handler(
+                    $($arg_identifier),*,
+                    weak_ctx.clone().upgrade().expect(
+                        "Upgrading the WeakAppContext failed. \
+                        Cannot really do much anymore to handle this. It returned an None."
+                    )
+                );
             }
         }
     }

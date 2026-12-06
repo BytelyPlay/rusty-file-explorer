@@ -63,7 +63,6 @@ pub fn open_folder(folder: PathBuf, ctx: AppContext) {
             if let Some(data) = display_error_in_result_async(result, wrapper.clone()) {
                 display_error_in_result_async(
                     wrapper.clone().upgrade_on_slint_event_loop(
-                        // TODO: Update the open_directory thing.
                         move |ctx| {
                             ctx.set_open_directory(folder_clone.as_path());
 
