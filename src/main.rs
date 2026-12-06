@@ -10,6 +10,8 @@ use slint::ComponentHandle;
 use std::rc::Rc;
 use env_logger::Env;
 
+// TODO: A lot of code in this crate needs to be moved into a separate library crate to be reused, that needs to be considered at some point in the future.
+
 #[tokio::main]
 async fn main() {
     env_logger::init_from_env(

@@ -13,6 +13,8 @@ pub type StrongAppContextRawData = Arc<AppContextRawDataLock>;
 pub type WeakAppContextRawData = Weak<AppContextRawDataLock>;
 
 /// This is basically just a wrapper for MainWindow, which is reference-counted.
+/// It does have a reference-counted raw data.
+/// 
 /// So in turn, when you clone AppContext. You just create a new reference to main_window.
 pub struct AppContext {
     main_window: MainWindow,
