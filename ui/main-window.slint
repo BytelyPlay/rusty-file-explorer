@@ -9,6 +9,7 @@ import { State } from "globals/state.slint";
 import { ErrorDialog } from "components/dialogs/error-dialog.slint";
 import { CustomText } from "custom-widgets/custom-text.slint";
 import { ScrollView, TextEdit, LineEdit } from "std-widgets.slint";
+import { DirBar } from "components/dir-bar.slint";
 
 export { DisplayableFsEntryData, FilesBox, Callbacks, State, ErrorDialog }
 export component MainWindow inherits Window {
@@ -25,32 +26,12 @@ export component MainWindow inherits Window {
         padding: 0;
         spacing: 2px;
 
-        Rectangle {
-            height: 24px;
-            width: parent.width - 4px;
+        DirBar {
+            height: 36px;
 
-            border-width: 4px;
-            border-color: gray;
-
-            border-radius: Theme.round_corner_border_radius;
-
-            LineEdit {
-                height: parent.height - 4px;
-                width: parent.width - 4px;
-
-                input-method-hints: { capitalization: CapitalizationMode.none, auto-correct: false, auto-complete: false };
-
-                x: 4px;
-
-                font-size: 12px;
-
-                text: // TODO
-
-                accepted(text) => {
-                    self.clear-focus();
-                    Callbacks.directory_updated(text);
-                }
-            }
+            directory_updated_callback(text) => 
+                Callbacks.directory_updated(text);
+            currently-open-directory: State.currently_open_directory;
         }
 
         FilesBox {
