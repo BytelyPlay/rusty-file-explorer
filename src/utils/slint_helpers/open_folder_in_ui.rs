@@ -44,6 +44,7 @@ pub async fn get_entries(folder: PathBuf) -> io::Result<Vec<FsEntryData>> {
 
         fs_entries.push(
             FsEntryData {
+                is_selected: false,
                 name: file_name
             }
         );
@@ -82,6 +83,8 @@ fn fill_file_state(data: Vec<FsEntryData>, ctx: AppContext) {
     ctx.get_files().set_vec(data.iter()
         .map(|raw| {
             DisplayableFsEntryData {
+                is_selected: raw.is_selected,
+                
                 icon: Image::default(),
                 name: raw.name.clone().into()
             }

@@ -1,6 +1,7 @@
 use crate::callbacks::file_ops_callbacks;
 use slint::SharedString;
 use std::path::PathBuf;
+use slint::ModelRc;
 
 use crate::compiled_ui::DisplayableFsEntryData;
 use crate::utils::slint_helpers::app_context::AppContext;
@@ -53,4 +54,10 @@ fn setup_callbacks_internal(ctx: AppContext) {
             );
         }, ctx.clone(), fs_entry: DisplayableFsEntryData)
     );
+
+    ctx.get_callbacks().on_sort_alphabetically(
+        bind_slint_callback!(|fs_entries: ModelRc<DisplayableFsEntryData>, ctx: AppContext| {
+
+        }, ctx.clone(), fs_entry: DisplayableFsEntryData)
+    )
 }

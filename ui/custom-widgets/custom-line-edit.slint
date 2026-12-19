@@ -5,6 +5,7 @@ export component CustomLineEdit {
     in-out property <string> text;
 
     TextInput {
-        text: parent.text; 
+        text: parent.text;
+        accepted => enter_pressed(text);
     }
 }
