@@ -6,6 +6,8 @@ use slint::ModelRc;
 use crate::compiled_ui::DisplayableFsEntryData;
 use crate::utils::slint_helpers::app_context::AppContext;
 
+use crate::callbacks::algorithmic_callbacks;
+
 // TODO: Move to another source file.
 macro_rules! bind_slint_callback {
     (
@@ -26,7 +28,7 @@ macro_rules! bind_slint_callback {
                         "Upgrading the WeakAppContext failed. \
                         Cannot really do much anymore to handle this. It returned an None."
                     )
-                );
+                )
             }
         }
     }
@@ -56,8 +58,10 @@ fn setup_callbacks_internal(ctx: AppContext) {
     );
 
     ctx.get_callbacks().on_sort_alphabetically(
-        bind_slint_callback!(|fs_entries: ModelRc<DisplayableFsEntryData>, ctx: AppContext| {
-
-        }, ctx.clone(), fs_entry: DisplayableFsEntryData)
+        bind_slint_callback!(
+            algorithmic_callbacks::sort_alphabetically, 
+            ctx.clone(), 
+            fs_entries: ModelRc<DisplayableFsEntryData>
+        )
     )
 }

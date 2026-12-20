@@ -1,7 +1,8 @@
 import { DisplayableFsEntryData } from "../structs/displayable-fs-entry-data.slint";
 import { FsEntry } from "fs-entry.slint";
 import { Theme } from "../globals/theme.slint";
-import { ScrollView } from "std-widgets.slint";
+import { ScrollView, ListView } from "std-widgets.slint";
+import { Callbacks } from "../globals/callbacks.slint";
 
 export component FilesBox {
     // The first one is the one that was clicked, the second one is all the entries, you can modify the second one to modify the listed files.
@@ -33,7 +34,8 @@ export component FilesBox {
             padding-top: 6px;
             padding-bottom: 12px;
 
-            for fs-entry[i] in files: FsEntry {
+            for fs-entry[i] in Callbacks.sort_alphabetically(files)
+            : FsEntry {
                 width: Theme.width_of_file;
                 height: Theme.height_of_file;
 

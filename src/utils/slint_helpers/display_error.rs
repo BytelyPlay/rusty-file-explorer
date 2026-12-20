@@ -1,5 +1,5 @@
 use crate::utils::slint_helpers::app_context::AppContext;
-use crate::utils::slint_helpers::weak_app_context_wrapper::WeakAppContext;
+use crate::utils::slint_helpers::weak_app_context::WeakAppContext;
 use std::fmt::Display;
 
 pub fn display_error_in_result_async<T, E: Display + Send + 'static>(

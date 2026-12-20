@@ -1,7 +1,7 @@
 import { DisplayableFsEntryData } from "../structs/displayable-fs-entry-data.slint";
 
 export global Callbacks {
-    pure callback sort_alphabetically([DisplayableFsEntryData]);
+    pure callback sort_alphabetically([DisplayableFsEntryData]) -> [DisplayableFsEntryData];
 
     callback fs_entry_clicked(DisplayableFsEntryData);
     callback directory_updated(string);

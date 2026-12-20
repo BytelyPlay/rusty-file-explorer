@@ -1,6 +1,6 @@
 use crate::compiled_ui::{Callbacks, DisplayableFsEntryData, ErrorDialog, MainWindow, State};
 use crate::utils::slint_helpers::app_context_raw_data::AppContextRawData;
-use crate::utils::slint_helpers::weak_app_context_wrapper::WeakAppContext;
+use crate::utils::slint_helpers::weak_app_context::WeakAppContext;
 use crate::utils::slint_helpers::model_rc_accessors::ModelRcAccessor;
 use slint::ComponentHandle;
 use std::path::{Path, PathBuf};
