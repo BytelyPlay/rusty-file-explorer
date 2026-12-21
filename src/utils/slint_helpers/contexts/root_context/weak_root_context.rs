@@ -27,14 +27,14 @@ impl WeakRootContext {
         self,
         f: impl FnOnce(RootContext) + Send + 'static
     ) -> Result<(), EventLoopError> {
+        let opt_raw_data = self.raw_data.upgrade();
+
+        if let None = opt_raw_data {
+            // TODO: Handle this
+            todo!()
+        }
+
         self.weak_main_window.upgrade_in_event_loop(move |main_window| {
-            let opt_raw_data = self.raw_data.upgrade();
-
-            if let None = opt_raw_data {
-                // TODO: Handle this
-                todo!()
-            }
-
             f(
                 RootContext::new_with_raw_data(
                     main_window,

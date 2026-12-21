@@ -11,10 +11,6 @@ pub type RootContextRawDataLock = RwLock<RootContextRawData>;
 pub type StrongRootContextRawData = Arc<RootContextRawDataLock>;
 pub type WeakRootContextRawData = Weak<RootContextRawDataLock>;
 
-/// This is basically just a wrapper for MainWindow, which is reference-counted.
-/// It does have a reference-counted raw data.
-/// 
-/// So in turn, when you clone RootContext. You just create a new reference to main_window.
 pub struct RootContext {
     main_window: MainWindow,
     raw_data: StrongRootContextRawData

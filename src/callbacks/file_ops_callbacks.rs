@@ -23,8 +23,8 @@ pub fn fs_entry_clicked(
         ctx.get_files().set_vec(
             ctx.get_files().iter()
                 .filter(
-                    |v| v.name.to_string() !=
-                        entry.name.to_string()
+                    |v| v.name !=
+                        entry.name
                 )
                 .collect()
         );
