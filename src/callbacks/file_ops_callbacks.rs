@@ -1,12 +1,11 @@
-use std::iter::{once, Once};
 use crate::compiled_ui::DisplayableFsEntryData;
-use crate::utils::slint_helpers::app_context::AppContext;
 use crate::utils::slint_helpers::open_folder_in_ui::open_folder;
 use std::path::PathBuf;
+use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;
 
 pub fn fs_entry_clicked(
     entry: DisplayableFsEntryData,
-    ctx: AppContext
+    ctx: RootContext
 ) {
     if !entry.is_selected {
         ctx.get_files().set_vec(
@@ -48,7 +47,7 @@ pub fn fs_entry_clicked(
 }
 pub fn directory_updated(
     new_dir: PathBuf,
-    ctx: AppContext
+    ctx: RootContext
 ) {
     open_folder(new_dir, ctx);
 }

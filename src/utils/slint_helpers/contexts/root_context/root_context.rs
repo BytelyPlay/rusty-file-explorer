@@ -1,33 +1,32 @@
 use crate::compiled_ui::{Callbacks, DisplayableFsEntryData, ErrorDialog, MainWindow, State};
-use crate::utils::slint_helpers::app_context_raw_data::AppContextRawData;
-use crate::utils::slint_helpers::weak_app_context::WeakAppContext;
 use crate::utils::slint_helpers::model_rc_accessors::ModelRcAccessor;
 use slint::ComponentHandle;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, RwLock, Weak};
-use futures_util::future::err;
 use log::warn;
+use crate::utils::slint_helpers::contexts::root_context::root_context_raw_data::RootContextRawData;
+use crate::utils::slint_helpers::contexts::root_context::weak_root_context::WeakRootContext;
 
-pub type AppContextRawDataLock = RwLock<AppContextRawData>;
-pub type StrongAppContextRawData = Arc<AppContextRawDataLock>;
-pub type WeakAppContextRawData = Weak<AppContextRawDataLock>;
+pub type RootContextRawDataLock = RwLock<RootContextRawData>;
+pub type StrongRootContextRawData = Arc<RootContextRawDataLock>;
+pub type WeakRootContextRawData = Weak<RootContextRawDataLock>;
 
 /// This is basically just a wrapper for MainWindow, which is reference-counted.
 /// It does have a reference-counted raw data.
 /// 
-/// So in turn, when you clone AppContext. You just create a new reference to main_window.
-pub struct AppContext {
+/// So in turn, when you clone RootContext. You just create a new reference to main_window.
+pub struct RootContext {
     main_window: MainWindow,
-    raw_data: StrongAppContextRawData
+    raw_data: StrongRootContextRawData
 }
 
-impl AppContext {
+impl RootContext {
     pub fn new(main_window: MainWindow) -> Self {
         Self::new_with_raw_data(
             main_window,
             Arc::new(
                 RwLock::new(
-                    AppContextRawData {
+                    RootContextRawData {
                         open_path: PathBuf::new()
                     }
                 )
@@ -36,15 +35,15 @@ impl AppContext {
     }
     pub fn new_with_raw_data(
         main_window: MainWindow,
-        raw_data: StrongAppContextRawData
+        raw_data: StrongRootContextRawData
     ) -> Self {
-        AppContext {
+        RootContext {
             main_window,
             raw_data
         }
     }
 }
-impl AppContext {
+impl RootContext {
     pub fn get_callbacks(&self) -> Callbacks {
         self.main_window.global::<Callbacks>()
     }
@@ -74,7 +73,7 @@ impl AppContext {
             .clone()
     }
 }
-impl AppContext {
+impl RootContext {
     /// This doesn't change anything other than the directory bar.
     pub fn set_open_directory(&self, path: &Path) {
         self.main_window.global::<State>()
@@ -90,7 +89,7 @@ impl AppContext {
             .open_path = path.to_path_buf();
     }
 }
-impl AppContext {
+impl RootContext {
     pub fn show_error_popup(&self, error_msg: String) {
         let error_dialog_result =
             ErrorDialog::new();
@@ -129,15 +128,15 @@ impl AppContext {
             );
     }
 }
-impl AppContext {
-    pub fn as_weak(&self) -> WeakAppContext {
-        WeakAppContext::new(
+impl RootContext {
+    pub fn as_weak(&self) -> WeakRootContext {
+        WeakRootContext::new(
             self.main_window.as_weak(),
             Arc::downgrade(&self.raw_data)
         )
     }
 }
-impl Clone for AppContext {
+impl Clone for RootContext {
     /// This doesn't copy the main_window, it just creates a new strong reference.
     /// Same thing with the raw data.
     fn clone(&self) -> Self {

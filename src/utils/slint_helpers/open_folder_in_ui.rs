@@ -1,6 +1,5 @@
 use crate::compiled_ui::DisplayableFsEntryData;
 use crate::utils::fs_entry_data::FsEntryData;
-use crate::utils::slint_helpers::app_context::AppContext;
 use crate::utils::slint_helpers::display_error::display_error_in_result_async;
 use futures_util::FutureExt;
 use slint::Image;
@@ -8,6 +7,7 @@ use std::path::PathBuf;
 use tokio::fs;
 use tokio::fs::DirEntry;
 use tokio::io;
+use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;
 
 /// Returns the first I/O error it gets, if it gets an error, otherwise it opens the folder.
 pub async fn get_entries(folder: PathBuf) -> io::Result<Vec<FsEntryData>> {
@@ -54,7 +54,7 @@ pub async fn get_entries(folder: PathBuf) -> io::Result<Vec<FsEntryData>> {
 }
 /// This opens a folder and handles any error that may appear.
 /// At the moment, it just panics, but later on it will show a popup window that shows the error.
-pub fn open_folder(folder: PathBuf, ctx: AppContext) {
+pub fn open_folder(folder: PathBuf, ctx: RootContext) {
     let wrapper = ctx.as_weak();
 
     let folder_clone = folder.clone();
@@ -79,7 +79,7 @@ pub fn open_folder(folder: PathBuf, ctx: AppContext) {
     tokio::spawn(future);
 }
 
-fn fill_file_state(data: Vec<FsEntryData>, ctx: AppContext) {
+fn fill_file_state(data: Vec<FsEntryData>, ctx: RootContext) {
     ctx.get_files().set_vec(data.iter()
         .map(|raw| {
             DisplayableFsEntryData {

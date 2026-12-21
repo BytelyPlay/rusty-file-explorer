@@ -1,18 +1,17 @@
 use crate::compiled_ui::MainWindow;
-use crate::utils::slint_helpers::app_context::WeakAppContextRawData;
-use crate::utils::slint_helpers::app_context::AppContext;
 use slint::{EventLoopError, Weak};
+use crate::utils::slint_helpers::contexts::root_context::root_context::{RootContext, WeakRootContextRawData};
 
-/// This is basically just AppContext, but with the Send trait.
+/// This is basically just RootContext, but with the Send trait.
 /// Just made for the upgrade_on_slint_event_loop function.
-pub struct WeakAppContext {
+pub struct WeakRootContext {
     weak_main_window: Weak<MainWindow>,
-    raw_data: WeakAppContextRawData
+    raw_data: WeakRootContextRawData
 }
 
-impl WeakAppContext {
-    // This tries to upgrade the WeakAppContext
-    pub fn upgrade(&self) -> Option<AppContext> {
+impl WeakRootContext {
+    // This tries to upgrade the WeakRootContext
+    pub fn upgrade(&self) -> Option<RootContext> {
         let opt_raw_data = self.raw_data.upgrade();
 
         if opt_raw_data.is_none() {
@@ -21,12 +20,12 @@ impl WeakAppContext {
 
         self.weak_main_window.upgrade()
             .map(|main_window| {
-                AppContext::new_with_raw_data(main_window, opt_raw_data.unwrap())
+                RootContext::new_with_raw_data(main_window, opt_raw_data.unwrap())
             })
     }
     pub fn upgrade_on_slint_event_loop(
         self,
-        f: impl FnOnce(AppContext) + Send + 'static
+        f: impl FnOnce(RootContext) + Send + 'static
     ) -> Result<(), EventLoopError> {
         self.weak_main_window.upgrade_in_event_loop(move |main_window| {
             let opt_raw_data = self.raw_data.upgrade();
@@ -37,7 +36,7 @@ impl WeakAppContext {
             }
 
             f(
-                AppContext::new_with_raw_data(
+                RootContext::new_with_raw_data(
                     main_window,
                     opt_raw_data.unwrap()
                 )
@@ -46,16 +45,16 @@ impl WeakAppContext {
     }
     pub fn new(
         weak_main_window: Weak<MainWindow>,
-        raw_data: WeakAppContextRawData
+        raw_data: WeakRootContextRawData
     ) -> Self {
-        WeakAppContext {
+        WeakRootContext {
             weak_main_window,
             raw_data,
         }
     }
 }
 
-impl Clone for WeakAppContext {
+impl Clone for WeakRootContext {
     fn clone(&self) -> Self {
         Self::new(
             self.weak_main_window.clone(),

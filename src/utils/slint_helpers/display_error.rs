@@ -1,10 +1,10 @@
-use crate::utils::slint_helpers::app_context::AppContext;
-use crate::utils::slint_helpers::weak_app_context::WeakAppContext;
 use std::fmt::Display;
+use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;
+use crate::utils::slint_helpers::contexts::root_context::weak_root_context::WeakRootContext;
 
 pub fn display_error_in_result_async<T, E: Display + Send + 'static>(
     result: Result<T, E>,
-    wrapped_ctx: WeakAppContext,
+    wrapped_ctx: WeakRootContext,
 ) -> Option<T> {
     if let Ok(val) = result {
         return Some(val);
@@ -28,7 +28,7 @@ pub fn display_error_in_result_async<T, E: Display + Send + 'static>(
 /// But at the moment, it just panics if there is an error.
 pub fn display_error_in_result<T, E: Display>(
     result: Result<T, E>,
-    ctx: AppContext
+    ctx: RootContext
 ) -> Option<T> {
     if result.is_ok() {
         return result.ok();
@@ -39,7 +39,7 @@ pub fn display_error_in_result<T, E: Display>(
     None
 }
 
-fn create_error_popup(err: impl Display, ctx: AppContext) {
+fn create_error_popup(err: impl Display, ctx: RootContext) {
     ctx.show_error_popup(
         format!("{}", err)
     );
