@@ -1,4 +1,4 @@
-use crate::compiled_ui::DisplayableFsEntryData;
+use crate::ui::DisplayableFsEntryData;
 use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;
 use slint::{ModelExt, ModelRc};
 

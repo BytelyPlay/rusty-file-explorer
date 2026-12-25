@@ -1,5 +1,5 @@
 use slint::Image;
-use crate::compiled_ui::DisplayableFsEntryData;
+use crate::ui::DisplayableFsEntryData;
 
 pub struct FsEntryData {
     pub is_selected: bool,

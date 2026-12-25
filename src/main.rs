@@ -1,9 +1,9 @@
 pub mod callbacks;
-pub mod compiled_ui;
+pub mod ui;
 pub mod utils;
 
 use crate::callbacks::file_callback_setup::setup_callbacks;
-use crate::compiled_ui::MainWindow;
+use crate::ui::MainWindow;
 use crate::utils::fill_initial_files::fill_initial_files;
 use env_logger::Env;
 use slint::ComponentHandle;

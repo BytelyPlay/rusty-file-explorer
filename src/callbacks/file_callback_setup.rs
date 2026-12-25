@@ -3,7 +3,7 @@ use slint::SharedString;
 use std::path::PathBuf;
 use slint::ModelRc;
 
-use crate::compiled_ui::DisplayableFsEntryData;
+use crate::ui::DisplayableFsEntryData;
 
 use crate::callbacks::algorithmic_callbacks;
 

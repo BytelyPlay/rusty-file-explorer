@@ -1,4 +1,4 @@
-use crate::compiled_ui::MainWindow;
+use crate::ui::MainWindow;
 use slint::{EventLoopError, Weak};
 use crate::utils::slint_helpers::contexts::root_context::root_context::{RootContext, WeakRootContextRawData};
 

@@ -1,4 +1,4 @@
-use crate::compiled_ui::DisplayableFsEntryData;
+use crate::ui::DisplayableFsEntryData;
 use crate::utils::slint_helpers::open_folder_in_ui::open_folder;
 use std::path::PathBuf;
 use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;

@@ -1,4 +1,4 @@
-use crate::compiled_ui::{Callbacks, DisplayableFsEntryData, ErrorDialog, MainWindow, State};
+use crate::ui::{Callbacks, DisplayableFsEntryData, ErrorDialog, MainWindow, State};
 use crate::utils::slint_helpers::model_rc_accessors::ModelRcAccessor;
 use slint::ComponentHandle;
 use std::path::{Path, PathBuf};

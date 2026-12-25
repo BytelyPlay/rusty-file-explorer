@@ -1,4 +1,4 @@
-use crate::compiled_ui::DisplayableFsEntryData;
+use crate::ui::DisplayableFsEntryData;
 use crate::utils::fs_entry_data::FsEntryData;
 use crate::utils::slint_helpers::display_error::display_error_in_result_async;
 use futures_util::FutureExt;
