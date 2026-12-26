@@ -1,6 +1,9 @@
 use std::sync::{Arc, RwLock};
 
-pub trait Context<RawData, SlintCompOrType> {
+pub trait Context<
+    RawData: Send,
+    SlintCompOrType
+> {
     fn new(
         slint_comp_or_type: SlintCompOrType
     ) -> Self;

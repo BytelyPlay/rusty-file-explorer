@@ -2,14 +2,15 @@ use std::marker::PhantomData;
 use crate::utils::slint_helpers::contexts::context::Context;
 use slint::{EventLoopError, StrongHandle};
 use std::sync;
+use std::sync::RwLock;
 
 /// This is just a weak context.
 /// Mainly made for the upgrade_on_slint_event_loop function.
 pub struct WeakContext
 <
     RawData: Send + Sync + 'static,
-    StrongContext: Context<RawData, SlintCompOrType> + Send,
-    SlintCompOrType: StrongHandle + Send + 'static
+    StrongContext: Context<RawData, SlintCompOrType>,
+    SlintCompOrType: StrongHandle + 'static
 > {
     weak_main_window: slint::Weak<SlintCompOrType>,
     raw_data: sync::Weak<RawData>,
@@ -20,9 +21,9 @@ pub struct WeakContext
 
 impl
 <
-    RawData: Send + Sync,
-    StrongContext: Context<RawData, SlintCompOrType> + Send + Sync,
-    SlintCompOrType: StrongHandle + Send + Sync + 'static
+    RawData: Send + Sync + 'static,
+    StrongContext: Context<RawData, SlintCompOrType>,
+    SlintCompOrType: StrongHandle + 'static
 >
 WeakContext
 <
@@ -65,7 +66,7 @@ WeakContext
     }
     pub fn new(
         weak_main_window: slint::Weak<SlintCompOrType>,
-        raw_data: sync::Weak<RawData>
+        raw_data: sync::Weak<RwLock<RawData>>
     ) -> Self {
         Self {
             weak_main_window,
@@ -79,9 +80,9 @@ impl
 <
     // TODO: Don't repeat the type bounds for each impl type block.
 
-    RawData: Send + Sync,
-    StrongContext: Context<RawData, SlintCompOrType> + Send + Sync,
-    SlintCompOrType: StrongHandle + Send + Sync + 'static
+    RawData: Send + Sync + 'static,
+    StrongContext: Context<RawData, SlintCompOrType>,
+    SlintCompOrType: StrongHandle + 'static
 >
 Clone for WeakContext
 <
