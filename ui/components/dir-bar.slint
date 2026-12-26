@@ -1,0 +1,45 @@
+import { LineEdit } from "std-widgets.slint";
+import { Theme } from "../globals/theme.slint";
+import { Callbacks } from "../globals/callbacks.slint";
+export component DirBar {
+    height: 24px;
+    width: 100%;
+
+    in property <length> font-size: self.height / 2;
+    in property <length> border-width: 4px;
+
+    callback directory_updated_callback(string);
+    in property <string> currently-open-directory;
+
+    changed currently-open-directory => {
+        editable_dir_bar_line.text = currently-open-directory;
+    }
+
+    Rectangle {
+        height: parent.height;
+        width: parent.width - 4px;
+
+        border-width: root.border-width;
+        border-color: gray;
+
+        border-radius: Theme.round_corner_border_radius;
+
+        editable_dir_bar_line := LineEdit {
+            height: parent.height - parent.border-width;
+            width: parent.width - parent.border-width;
+
+            input-method-hints: { capitalization: CapitalizationMode.none, auto-correct: false, auto-complete: false };
+
+            x: parent.border-width;
+
+            font-size: font-size;
+
+            text: currently_open_directory;
+
+            accepted(text) => {
+                self.clear-focus();
+                directory_updated_callback(text);
+            }
+        }
+    }
+}
