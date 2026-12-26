@@ -52,8 +52,7 @@ pub async fn get_entries(folder: PathBuf) -> io::Result<Vec<FsEntryData>> {
 
     Ok(fs_entries)
 }
-/// This opens a folder and handles any error that may appear.
-/// At the moment, it just panics, but later on it will show a popup window that shows the error.
+/// This opens a folder and opens a popup window, if an error appears.
 pub fn open_folder(folder: PathBuf, ctx: RootContext) {
     let wrapper = ctx.as_weak();
 

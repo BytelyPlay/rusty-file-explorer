@@ -4,41 +4,17 @@ use slint::ComponentHandle;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, RwLock, Weak};
 use log::warn;
+use crate::utils::slint_helpers::contexts::context::Context;
 use crate::utils::slint_helpers::contexts::root_context::root_context_raw_data::RootContextRawData;
-use crate::utils::slint_helpers::contexts::root_context::weak_root_context::WeakRootContext;
+use crate::utils::slint_helpers::contexts::weak_context::WeakContext;
 
-pub type RootContextRawDataLock = RwLock<RootContextRawData>;
-pub type StrongRootContextRawData = Arc<RootContextRawDataLock>;
-pub type WeakRootContextRawData = Weak<RootContextRawDataLock>;
+pub type WeakRootContext = WeakContext<RootContextRawData, RootContext, MainWindow>;
 
 pub struct RootContext {
     main_window: MainWindow,
-    raw_data: StrongRootContextRawData
+    raw_data: Arc<RwLock<RootContextRawData>>
 }
 
-impl RootContext {
-    pub fn new(main_window: MainWindow) -> Self {
-        Self::new_with_raw_data(
-            main_window,
-            Arc::new(
-                RwLock::new(
-                    RootContextRawData {
-                        open_path: PathBuf::new()
-                    }
-                )
-            )
-        )
-    }
-    pub fn new_with_raw_data(
-        main_window: MainWindow,
-        raw_data: StrongRootContextRawData
-    ) -> Self {
-        RootContext {
-            main_window,
-            raw_data
-        }
-    }
-}
 impl RootContext {
     pub fn get_callbacks(&self) -> Callbacks {
         self.main_window.global::<Callbacks>()
@@ -139,6 +115,29 @@ impl Clone for RootContext {
         Self {
             main_window: self.main_window.clone_strong(),
             raw_data: self.raw_data.clone()
+        }
+    }
+}
+impl Context<RootContextRawData, MainWindow> for RootContext {
+    fn new(main_window: MainWindow) -> Self {
+        Self::new_with_raw_data(
+            main_window,
+            Arc::new(
+                RwLock::new(
+                    RootContextRawData {
+                        open_path: PathBuf::new()
+                    }
+                )
+            )
+        )
+    }
+    fn new_with_raw_data(
+        main_window: MainWindow,
+        raw_data: Arc<RwLock<RootContextRawData>>
+    ) -> Self {
+        RootContext {
+            main_window,
+            raw_data
         }
     }
 }

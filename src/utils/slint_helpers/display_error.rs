@@ -1,6 +1,6 @@
 use std::fmt::Display;
 use crate::utils::slint_helpers::contexts::root_context::root_context::RootContext;
-use crate::utils::slint_helpers::contexts::root_context::weak_root_context::WeakRootContext;
+use crate::utils::slint_helpers::contexts::root_context::WeakRootContext;
 
 pub fn display_error_in_result_async<T, E: Display + Send + 'static>(
     result: Result<T, E>,

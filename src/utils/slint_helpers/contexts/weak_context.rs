@@ -4,12 +4,12 @@ use slint::{EventLoopError, StrongHandle};
 use std::sync;
 
 /// This is just a weak context.
-/// Just made for the upgrade_on_slint_event_loop function.
+/// Mainly made for the upgrade_on_slint_event_loop function.
 pub struct WeakContext
 <
     RawData: Send + Sync + 'static,
-    StrongContext: Context<RawData, SlintCompOrType>,
-    SlintCompOrType: StrongHandle + 'static
+    StrongContext: Context<RawData, SlintCompOrType> + Send,
+    SlintCompOrType: StrongHandle + Send + 'static
 > {
     weak_main_window: slint::Weak<SlintCompOrType>,
     raw_data: sync::Weak<RawData>,
@@ -21,8 +21,8 @@ pub struct WeakContext
 impl
 <
     RawData: Send + Sync,
-    StrongContext: Context<RawData, SlintCompOrType>,
-    SlintCompOrType: StrongHandle + 'static
+    StrongContext: Context<RawData, SlintCompOrType> + Send + Sync,
+    SlintCompOrType: StrongHandle + Send + Sync + 'static
 >
 WeakContext
 <
@@ -80,8 +80,8 @@ impl
     // TODO: Don't repeat the type bounds for each impl type block.
 
     RawData: Send + Sync,
-    StrongContext: Context<RawData, SlintCompOrType>,
-    SlintCompOrType: StrongHandle + 'static
+    StrongContext: Context<RawData, SlintCompOrType> + Send + Sync,
+    SlintCompOrType: StrongHandle + Send + Sync + 'static
 >
 Clone for WeakContext
 <
