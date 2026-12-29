@@ -1,26 +1,41 @@
-use iced::Element;
-use iced::widget::{image, button};
-use iced::widget::image::Handle;
 use crate::ui::widgets::fs_entry::fs_entry_message::FsEntryMessage;
+use iced::widget::button::Style;
+use iced::widget::{button, column, space, text};
+use iced::{Background, Color, Element, Theme};
 
 /// This may represent a file, folder or whatever else is a sort of entry on a filesystem.
 pub struct FsEntry {
-    image_handle: Handle,
-    file_name: String,
-    selected: bool
+    // TODO: The images
+    // image_handle: Handle,
+    pub file_name: String,
+    pub selected: bool,
 }
 
 impl FsEntry {
-    pub fn update(&mut self, msg: FsEntryMessage) {
-
-    }
     pub fn view(&self) -> Element<'_, FsEntryMessage> {
-        button(
-            iced::widget::image(
-                &self.image_handle
+        const BACKGROUND_WHEN_SELECTED: Color = Color::from_rgb(0.0f32, 0.0f32, 1.0f32);
+        const BACKGROUND_WHEN_NOT_SELECTED: Color = Color::BLACK;
+
+        column![
+            button(
+                space()
             )
-        )
-            .on_press(FsEntryMessage::FsEntryClicked)
-            .into()
+            .style(|_theme: &'_ Theme, _status| Style {
+                background: Some(
+                    Background::Color(
+                        if self.selected {
+                            BACKGROUND_WHEN_SELECTED
+                        } else {
+                            BACKGROUND_WHEN_NOT_SELECTED
+                        })
+                ),
+            text_color: Default::default(),
+            border: Default::default(),
+            shadow: Default::default(),
+            snap: false
+        }),
+            text!("{}", self.file_name)
+        ]
+        .into()
     }
 }

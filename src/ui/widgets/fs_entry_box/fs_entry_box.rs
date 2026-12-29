@@ -1,0 +1,42 @@
+use std::path::PathBuf;
+use crate::ui::widgets::fs_entry::fs_entry::FsEntry;
+use crate::ui::widgets::fs_entry_box::fs_entry_box_message::FsEntryBoxMessage;
+use iced::Element;
+use iced::widget::{Row, scrollable};
+use crate::handlers::file_ops;
+use crate::ui::widgets::fs_entry::fs_entry_message::FsEntryMessage;
+
+/// This contains all of the filesystem entries in a specific directory.
+#[derive(Default)]
+pub struct FsEntryBox {
+    pub path: PathBuf,
+    pub fs_entries: Vec<FsEntry>
+}
+
+impl FsEntryBox {
+    pub fn update(&mut self, message: FsEntryBoxMessage) {
+        match message {
+            FsEntryBoxMessage::FsEntryMessage(fs_entry_message) => {
+                match fs_entry_message {
+                    FsEntryMessage::FsEntryClicked(file_name) =>
+                        file_ops::fs_entry_clicked(file_name, self)
+                }
+            }
+        }
+    }
+    pub fn view(&self) -> Element<'_, FsEntryBoxMessage> {
+        scrollable(
+            Row::with_children(
+                self.fs_entries
+                    .iter()
+                    .map(|fs_entry| {
+                        fs_entry.view()
+                    })
+                    .map(
+                        |element|
+                            element.map(FsEntryBoxMessage::FsEntryMessage)
+                    )
+            )
+        ).into()
+    }
+}
