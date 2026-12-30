@@ -7,13 +7,14 @@ pub mod ui;
 
 /// This contains all the handlers for all the messages that Iced may emit.
 pub mod handlers;
+/// This contains helpers.
+pub mod utils;
 
 /// This is the main function.
 /// It is the entrypoint of the app.
-#[tokio::main]
-async fn main() -> iced::Result {
+fn main() -> iced::Result {
     /// This const string contains the title of the window.
-    const WINDOW_TITLE: &'static str = "Rusty File Explorer";
+    const WINDOW_TITLE: &str = "Rusty File Explorer";
     
     application(State::default, State::update, State::view)
         .title(WINDOW_TITLE)

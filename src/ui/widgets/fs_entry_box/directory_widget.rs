@@ -1,5 +1,5 @@
 use std::path::PathBuf;
-use crate::ui::widgets::fs_entry::fs_entry::FsEntry;
+use crate::ui::widgets::fs_entry::fs_entry_widget::FsEntryWidget;
 use crate::ui::widgets::fs_entry_box::fs_entry_box_message::FsEntryBoxMessage;
 use iced::Element;
 use iced::widget::{Row, scrollable};
@@ -8,12 +8,12 @@ use crate::ui::widgets::fs_entry::fs_entry_message::FsEntryMessage;
 
 /// This contains all of the filesystem entries in a specific directory.
 #[derive(Default)]
-pub struct FsEntryBox {
+pub struct DirectoryWidget {
     pub path: PathBuf,
-    pub fs_entries: Vec<FsEntry>
+    pub fs_entries: Vec<FsEntryWidget>
 }
 
-impl FsEntryBox {
+impl DirectoryWidget {
     pub fn update(&mut self, message: FsEntryBoxMessage) {
         match message {
             FsEntryBoxMessage::FsEntryMessage(fs_entry_message) => {
@@ -21,6 +21,15 @@ impl FsEntryBox {
                     FsEntryMessage::FsEntryClicked(file_name) =>
                         file_ops::fs_entry_clicked(file_name, self)
                 }
+            }
+            FsEntryBoxMessage::FsEntriesInPathRetrieved(
+                files,
+                _directory
+            ) => {
+                self.fs_entries = files.into_iter().map(|data| FsEntryWidget {
+                    data,
+                    selected: false
+                }).collect();
             }
         }
     }

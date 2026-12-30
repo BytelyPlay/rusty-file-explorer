@@ -1,15 +1,14 @@
-use crate::ui::state::State;
-use crate::ui::widgets::fs_entry_box::fs_entry_box::FsEntryBox;
+use crate::ui::widgets::fs_entry_box::directory_widget::DirectoryWidget;
 
 /// When a filesystem entry is clicked, this is called.
 /// This should open the folder/file/symlink or whatever it is that was clicked or show an error if that isn't possible. 
-pub fn fs_entry_clicked(file_name: String, fs_entry_box: &mut FsEntryBox) {
+pub fn fs_entry_clicked(file_name: String, fs_entry_box: &mut DirectoryWidget) {
     let matching_fs_entries = fs_entry_box.fs_entries
         .iter()
         .enumerate()
         .filter(
             |(_i, entry)|
-                entry.file_name != file_name
+                entry.data.file_name == file_name
         )
         .map(|(i, _entry)| i)
         .collect::<Vec<usize>>();
